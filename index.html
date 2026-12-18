@@ -315,6 +315,10 @@ style="width:150px;height:140px;object-fit:contain;">
    <span class="symbol">⟳</span>
    View<br>Repayments
   </button>
+  <button class="tile" onclick="openPage('contribute')">
+  <span class="symbol">🤲</span>
+  My<br>Contributions
+  </button>
   <button class="tile" onclick="openPage('loan-status')">
   <span class="symbol">📋</span>
   Track<br>My Loan
@@ -406,7 +410,43 @@ style="width:150px;height:140px;object-fit:contain;">
  </div>
 </section>
 
+<!-- CONTRIBUTIONS -->
+<section id="contribute" class="page">
+  <h2 class="page-title">My Contributions</h2>
 
+  <div class="card">
+    <h3>Make a Contribution</h3>
+
+    <form onsubmit="recordContribution(event)">
+
+      <label>Member Name</label>
+      <input type="text" placeholder="Enter full name" required>
+
+      <label>Member Number</label>
+      <input type="text" placeholder="Enter member number" required>
+
+      <label>Contribution Amount (KSh)</label>
+      <input id="contributionAmount" type="number" min="1" placeholder="Enter amount" required>
+
+      <label>Payment Method</label>
+      <select id="paymentMethod" required>
+        <option value="">Choose payment method</option>
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+
+      <label>Payment Reference</label>
+      <input id="paymentReference" type="text" placeholder="Enter transaction reference" required>
+
+      <button type="submit" class="primary-btn">Record Contribution</button>
+
+      <p class="muted">
+        Demonstration only. No real payment is made or verified.
+      </p>
+
+    </form>
+  </div>
+</section>
  <!-- LOAN TRACKING -->
 <section id="loan-status" class="page">
   <h2 class="page-title">Loan Application Tracking</h2>
@@ -510,7 +550,24 @@ function demoSubmit(event,message) {
  alert(message+' No real SACCO transaction has taken place.');
  event.target.reset();
  openPage('home');
-}
+}function recordContribution(event) {
+  event.preventDefault();
+
+  const amount = document.getElementById('contributionAmount').value;
+  const method = document.getElementById('paymentMethod').value;
+  const reference = document.getElementById('paymentReference').value;
+
+  alert(
+    'Contribution recorded for demonstration!\n' +
+    'Amount: KSh ' + amount + '\n' +
+    'Method: ' + method + '\n' +
+    'Reference: ' + reference +
+    '\nNo real payment has been made.'
+  );
+
+  event.target.reset();
+  openPage('home');
+ }
 </script>
 
 </body>
