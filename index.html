@@ -426,7 +426,7 @@ style="width:150px;height:140px;object-fit:contain;">
   <div class="card">
     <h3>Make a Contribution</h3>
 
-    <form onsubmit="recordContribution(event)">
+   function recordContribution(event) { 
 
       <label>Member Name</label>
       <input type="text" placeholder="Enter full name" required>
@@ -521,6 +521,24 @@ style="width:150px;height:140px;object-fit:contain;">
 
   <button type="submit" class="primary-btn">Update Profile</button>
 </form>
+  <h3>Change Password</h3>
+
+<form onsubmit="return checkPasswords(event)"> 
+
+  <label>Current Password</label>
+  <input type="password" placeholder="Enter current password" required>
+
+  <label>New Password</label>
+<input id="newPassword" type="password" minlength="8" placeholder="Enter new password" required>
+  <label>Confirm New Password</label>
+<input id="confirmPassword" type="password" minlength="8" placeholder="Confirm new password" required>
+  <button type="submit" class="primary-btn">Change Password</button>
+
+</form>
+
+<p class="muted">
+  Demonstration only. No password is actually changed.
+</p>
 <div class="item">Registration Date: To be updated</div>
 <div class="item">Membership Status: Active (Sample)</div>
   <p class="muted">Sample account details. Real member profiles will be securely connected later.</p>
@@ -591,6 +609,19 @@ function updateMemberProfile(event) {
   openPage('account');
 }
 
+ function checkPasswords(event) {
+  const newPassword = document.getElementById('newPassword').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  if (newPassword !== confirmPassword) {
+    event.preventDefault();
+    alert('The new passwords do not match. Please try again.');
+    return false;
+  }
+
+  demoSubmit(event, 'Password change request received for demonstration.');
+  return false;
+ }
 function recordContribution(event) {
   event.preventDefault();
 
