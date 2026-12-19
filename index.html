@@ -23,7 +23,7 @@ body {
  background:#f4f8f4;
  color:var(--text);
 }
-button {font-family:inherit;cursor:pointer}
+button {font-family:inherit;cuursor:pointer}
 .topbar {
  background:white;
  padding:12px 17px;
@@ -391,6 +391,9 @@ style="width:150px;height:140px;object-fit:contain;">
 
  <div class="card">
   <h3>💰 Contribution Updates</h3>
+  <div id="memberNotifications">
+ <p class="muted">No new contribution notifications.</p>
+  </div>
   <div class="item">
    <strong>Contribution reminders</strong>
    <p>Updates about your member contributions will appear here.</p>
@@ -702,6 +705,9 @@ function openPage(id,button) {
 if(id === 'statement') {
   loadMemberStatement();
 }
+ if(id === 'notifications') {
+  loadMemberNotifications();
+ }
 
  window.scrollTo(0,0);
 }
@@ -740,7 +746,40 @@ function updateMemberProfile(event) {
   return false;
  }
 
+function loadMemberNotifications() {
+  const notifications = JSON.parse(
+    localStorage.getItem('imaniNotifications') || '[]'
+  );
 
+  const container = document.getElementById('memberNotifications');
+
+  container.innerHTML = '';
+
+  if (notifications.length === 0) {
+    container.textContent = 'No new contribution notifications.';
+    return;
+  }
+
+  notifications.slice().reverse().forEach(item => {
+    const entry = document.createElement('div');
+    entry.className = 'item';
+
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+
+    const message = document.createElement('p');
+    message.textContent = item.message;
+
+    const date = document.createElement('small');
+    date.textContent = item.date;
+
+    entry.appendChild(title);
+    entry.appendChild(message);
+    entry.appendChild(date);
+
+    container.appendChild(entry);
+  });
+   }
 function loadContributionHistory() {
   const records = JSON.parse(
     localStorage.getItem('imaniContributions') || '[]'
@@ -846,6 +885,22 @@ function recordContribution(event) {
     'imaniContributions',
     JSON.stringify(contributions)
   );
+ let notifications = JSON.parse(
+  localStorage.getItem('imaniNotifications') || '[]'
+);
+
+notifications.push({
+  title: 'Contribution recorded',
+  message: 'Your contribution of KSh ' +
+    Number(amount).toLocaleString('en-KE') +
+    ' through ' + method + ' has been recorded.',
+  date: new Date().toLocaleDateString('en-KE')
+});
+
+localStorage.setItem(
+  'imaniNotifications',
+  JSON.stringify(notifications)
+);
 
   alert('Contribution saved successfully for demonstration!');
 
