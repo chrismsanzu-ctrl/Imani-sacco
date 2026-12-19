@@ -454,6 +454,29 @@ style="width:150px;height:140px;object-fit:contain;">
    </form>
   </div>
 </section>
+ 
+<!-- CONTRIBUTION HISTORY -->
+<section id="contribution-history" class="page">
+  <h2 class="page-title">Contribution History</h2>
+
+  <div class="card">
+    <h3>My Previous Contributions</h3>
+
+    <div id="contributionRecords">
+      <p class="muted">Your contributions will appear here.</p>
+    </div>
+
+    <hr>
+
+    <h3>Total Contributions</h3>
+    <h2 id="totalContributions">KSh 0</h2>
+
+    <p class="muted">
+      Demonstration records saved on this device.
+    </p>
+  </div>
+</section>
+
  <!-- LOAN TRACKING -->
 <section id="loan-status" class="page">
   <h2 class="page-title">Loan Application Tracking</h2>
@@ -567,10 +590,12 @@ style="width:150px;height:140px;object-fit:contain;">
 </footer>
 
 <script>
+
 function openPage(id,button) {
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.remove('active');
  });
+
  document.getElementById(id).classList.add('active');
 
  document.querySelectorAll('.bottom button').forEach(b=>{
@@ -583,14 +608,17 @@ function openPage(id,button) {
   document.querySelector('.bottom button').classList.add('active');
  }
 
+ if(id === 'contribution-history') {
+  loadContributionHistory();
+ }
+
  window.scrollTo(0,0);
 }
-
-function demoSubmit(event,message) {
- event.preventDefault();
- alert(message+' No real SACCO transaction has taken place.');
- event.target.reset();
- openPage('home');
+function demoSubmit(event,message) {  
+ event.preventDefault();  
+ alert(message+' No real SACCO transaction has taken place.');  
+ event.target.reset();  
+ openPage('home');  
 }
 
 function updateMemberProfile(event) {
@@ -620,6 +648,39 @@ function updateMemberProfile(event) {
   demoSubmit(event, 'Password change request received for demonstration.');
   return false;
  }
+
+function loadContributionHistory() {
+  const records = JSON.parse(
+    localStorage.getItem('imaniContributions') || '[]'
+  );
+
+  const container = document.getElementById('contributionRecords');
+  const totalDisplay = document.getElementById('totalContributions');
+
+  container.innerHTML = '';
+  let total = 0;
+
+  if (records.length === 0) {
+    container.textContent = 'No contributions recorded yet.';
+    totalDisplay.textContent = 'KSh 0';
+    return;
+  }
+
+  records.forEach(item => {
+    const entry = document.createElement('p');
+
+    entry.textContent =
+      item.date + ' | KSh ' + item.amount +
+      ' | ' + item.method +
+      ' | Ref: ' + item.reference;
+
+    container.appendChild(entry);
+    total += Number(item.amount) || 0;
+  });
+
+  totalDisplay.textContent = 'KSh ' + total.toLocaleString('en-KE');
+}
+
 function recordContribution(event) {
   event.preventDefault();
 
@@ -627,18 +688,29 @@ function recordContribution(event) {
   const method = document.getElementById('paymentMethod').value;
   const reference = document.getElementById('paymentReference').value;
 
-  alert(
-    'Contribution recorded for demonstration!\n' +
-    'Amount: KSh ' + amount + '\n' +
-    'Method: ' + method + '\n' +
-    'Reference: ' + reference +
-    '\nNo real payment has been made.'
+  const contribution = {
+    amount: amount,
+    method: method,
+    reference: reference,
+    date: new Date().toLocaleDateString('en-KE')
+  };
+
+  let contributions = JSON.parse(
+    localStorage.getItem('imaniContributions') || '[]'
   );
+
+  contributions.push(contribution);
+
+  localStorage.setItem(
+    'imaniContributions',
+    JSON.stringify(contributions)
+  );
+
+  alert('Contribution saved successfully for demonstration!');
 
   event.target.reset();
   openPage('home');
- }
-</script>
+}
 
 </body>
 </html>
