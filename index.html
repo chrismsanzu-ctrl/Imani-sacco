@@ -268,6 +268,7 @@ style="width:150px;height:140px;object-fit:contain;">
 
 <main>
 
+
 <!-- HOME DASHBOARD -->
 <section id="home" class="page active">
 
@@ -294,13 +295,14 @@ style="width:150px;height:140px;object-fit:contain;">
  <div class="grid">
   <div class="stat">
    <div class="symbol">🤲</div>
-   <small>My Loans</small>
+   <small>Outstanding Loans</small>
    <strong>KSh 10,000</strong>
   </div>
+
   <div class="stat">
-   <div class="symbol">👥</div>
-   <small>My Shares</small>
-   <strong>KSh 5,000</strong>
+   <div class="symbol">💰</div>
+   <small>Total Contributions</small>
+   <strong id="dashboardContributions">KSh 0</strong>
   </div>
  </div>
 
@@ -311,31 +313,32 @@ style="width:150px;height:140px;object-fit:contain;">
    <span class="symbol">▣</span>
    Apply<br>for Loan
   </button>
+
   <button class="tile" onclick="openPage('repay')">
    <span class="symbol">⟳</span>
    View<br>Repayments
   </button>
 
   <button class="tile" onclick="openPage('contribute')">
-  <span class="symbol">🤲</span>
-  My<br>Contributions
-</button>
+   <span class="symbol">🤲</span>
+   My<br>Contributions
+  </button>
 
-<button class="tile" onclick="openPage('contribution-history')">
-  <span class="symbol">📜</span>
-  Contribution<br>History
-</button>
+  <button class="tile" onclick="openPage('contribution-history')">
+   <span class="symbol">📜</span>
+   Contribution<br>History
+  </button>
 
-   
   <button class="tile" onclick="openPage('statement')">
-  <span class="symbol">▤</span>
-  Account<br>Statement
-</button>
+   <span class="symbol">▤</span>
+   Account<br>Statement
+  </button>
 
-<button class="tile" onclick="openPage('loan-status')">
-  <span class="symbol">📋</span>
-  Track<br>My Loan
-</button>
+  <button class="tile" onclick="openPage('loan-status')">
+   <span class="symbol">📋</span>
+   Track<br>My Loan
+  </button>
+
   <button class="tile" onclick="openPage('account')">
    <span class="symbol">♙</span>
    My Account
@@ -343,8 +346,10 @@ style="width:150px;height:140px;object-fit:contain;">
  </div>
 
  <div class="card">
-  <h3>Recent Activity</h3>
-  <p class="muted">Your latest verified transactions will appear here.</p>
+  <h3>Recent Transactions</h3>
+  <div id="dashboardRecentTransactions">
+   <p class="muted">No recent transactions yet.</p>
+  </div>
  </div>
 
 </section>
@@ -608,7 +613,7 @@ function openPage(id,button) {
   document.querySelector('.bottom button').classList.add('active');
  }
 
- if(id === 'contribution-history') {
+ if(id === 'contribution-history' || id === 'home') {
   loadContributionHistory();
  }
 
@@ -649,6 +654,7 @@ function updateMemberProfile(event) {
   return false;
  }
 
+
 function loadContributionHistory() {
   const records = JSON.parse(
     localStorage.getItem('imaniContributions') || '[]'
@@ -656,29 +662,41 @@ function loadContributionHistory() {
 
   const container = document.getElementById('contributionRecords');
   const totalDisplay = document.getElementById('totalContributions');
+  const dashboardTotal = document.getElementById('dashboardContributions');
+  const recent = document.getElementById('dashboardRecentTransactions');
 
   container.innerHTML = '';
+  recent.innerHTML = '';
+
   let total = 0;
 
-  if (records.length === 0) {
-    container.textContent = 'No contributions recorded yet.';
-    totalDisplay.textContent = 'KSh 0';
-    return;
-  }
-
   records.forEach(item => {
-    const entry = document.createElement('p');
+    total += Number(item.amount) || 0;
 
+    const entry = document.createElement('p');
     entry.textContent =
       item.date + ' | KSh ' + item.amount +
-      ' | ' + item.method +
-      ' | Ref: ' + item.reference;
+      ' | ' + item.method + ' | Ref: ' + item.reference;
 
     container.appendChild(entry);
-    total += Number(item.amount) || 0;
   });
 
   totalDisplay.textContent = 'KSh ' + total.toLocaleString('en-KE');
+  dashboardTotal.textContent = 'KSh ' + total.toLocaleString('en-KE');
+
+  if (records.length === 0) {
+    container.textContent = 'No contributions recorded yet.';
+    recent.textContent = 'No recent transactions yet.';
+    return;
+  }
+
+  records.slice(-5).reverse().forEach(item => {
+    const entry = document.createElement('p');
+    entry.textContent =
+      item.date + ' — KSh ' + item.amount + ' (' + item.method + ')';
+
+    recent.appendChild(entry);
+  });
 }
 
 function recordContribution(event) {
