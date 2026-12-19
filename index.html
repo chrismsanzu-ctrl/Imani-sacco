@@ -509,14 +509,54 @@ style="width:150px;height:140px;object-fit:contain;">
  </div>
 </section>
 
+
 <!-- STATEMENT -->
 <section id="statement" class="page">
  <h2 class="page-title">Account Statement</h2>
+
  <div class="card">
-  <h3>Member Statement</h3>
-  <p class="muted">Your official savings, share capital, contributions and loan transactions will appear here.</p>
+  <h3>IMANI SACCO</h3>
+  <p><strong>Member Name:</strong> IMANI Member</p>
+  <p><strong>Member Number:</strong> IMN00123</p>
+
+  <hr>
+
+  <h3>Contribution Summary</h3>
+  <p>Total Contributions:</p>
+  <h2 id="statementTotal">KSh 0</h2>
+
+  <p>Number of Transactions:
+   <strong id="statementCount">0</strong>
+  </p>
+
+  <hr>
+
+  <h3>Transaction Details</h3>
+
+  <div style="overflow-x:auto;">
+   <table style="width:100%;border-collapse:collapse;">
+    <thead>
+     <tr>
+      <th>Date</th>
+      <th>Amount</th>
+      <th>Method</th>
+      <th>Reference</th>
+     </tr>
+    </thead>
+    <tbody id="statementRecords">
+     <tr>
+      <td colspan="4">No transactions recorded yet.</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+
+  <p class="muted">
+   Demonstration statement. These records are saved on this device and are not official verified SACCO records.
+  </p>
  </div>
 </section>
+
 
 <!-- ACCOUNT -->
 <section id="account" class="page">
@@ -609,7 +649,11 @@ function openPage(id,button) {
 
  if(id === 'contribution-history' || id === 'home') {
   loadContributionHistory();
- }
+}
+
+if(id === 'statement') {
+  loadMemberStatement();
+}
 
  window.scrollTo(0,0);
 }
@@ -691,6 +735,43 @@ function loadContributionHistory() {
 
     recent.appendChild(entry);
   });
+}
+
+function loadMemberStatement() {
+  const records = JSON.parse(
+    localStorage.getItem('imaniContributions') || '[]'
+  );
+
+  const table = document.getElementById('statementRecords');
+  const totalDisplay = document.getElementById('statementTotal');
+  const countDisplay = document.getElementById('statementCount');
+
+  table.innerHTML = '';
+  let total = 0;
+
+  if (records.length === 0) {
+    table.innerHTML = '<tr><td colspan="4">No transactions recorded yet.</td></tr>';
+  } else {
+    records.forEach(item => {
+      total += Number(item.amount) || 0;
+
+      const row = document.createElement('tr');
+
+      [item.date, 'KSh ' + Number(item.amount).toLocaleString('en-KE'),
+       item.method, item.reference].forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        cell.style.padding = '8px';
+        cell.style.borderBottom = '1px solid #ddd';
+        row.appendChild(cell);
+      });
+
+      table.appendChild(row);
+    });
+  }
+
+  totalDisplay.textContent = 'KSh ' + total.toLocaleString('en-KE');
+  countDisplay.textContent = records.length;
 }
 
 function recordContribution(event) {
