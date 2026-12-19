@@ -507,8 +507,20 @@ style="width:150px;height:140px;object-fit:contain;">
   <div class="item">Name: IMANI Member</div>
   <div class="item">Member Number: IMN00123</div>
   <div class="item">SACCO: IMANI SACCO</div>
-  <div class="item">Phone Number: 07XX XXX XXX</div>
-<div class="item">Email Address: Not provided</div>
+  <div class="item">Phone Number: <span id="displayPhone">07XX XXX XXX</span></div>
+<div class="item">Email Address: <span id="displayEmail">Not provided</span></div>
+
+<h3>Update My Details</h3>
+
+<form onsubmit="updateMemberProfile(event)">
+  <label>New Phone Number</label>
+  <input id="memberPhone" type="tel" placeholder="Enter phone number" required>
+
+  <label>New Email Address</label>
+  <input id="memberEmail" type="email" placeholder="Enter email address" required>
+
+  <button type="submit" class="primary-btn">Update Profile</button>
+</form>
 <div class="item">Registration Date: To be updated</div>
 <div class="item">Membership Status: Active (Sample)</div>
   <p class="muted">Sample account details. Real member profiles will be securely connected later.</p>
@@ -563,7 +575,23 @@ function demoSubmit(event,message) {
  alert(message+' No real SACCO transaction has taken place.');
  event.target.reset();
  openPage('home');
-}function recordContribution(event) {
+}
+
+function updateMemberProfile(event) {
+  event.preventDefault();
+
+  const phone = document.getElementById('memberPhone').value;
+  const email = document.getElementById('memberEmail').value;
+
+  document.getElementById('displayPhone').textContent = phone;
+  document.getElementById('displayEmail').textContent = email;
+
+  alert('Your profile has been updated on this device for demonstration.');
+
+  openPage('account');
+}
+
+function recordContribution(event) {
   event.preventDefault();
 
   const amount = document.getElementById('contributionAmount').value;
