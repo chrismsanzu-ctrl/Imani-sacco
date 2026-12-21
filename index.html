@@ -402,6 +402,9 @@ style="width:150px;height:140px;object-fit:contain;">
 
  <div class="card">
   <h3>🏦 Loan Updates</h3>
+  <div id="loanNotifications">
+ <p class="muted">No loan notifications yet.</p>
+  </div>
   <div class="item">
    <strong>Loan application status</strong>
    <p>Updates about loan applications and approvals will appear here.</p>
@@ -769,19 +772,65 @@ function updateMemberProfile(event) {
   return false;
  }
 
+
 function loadMemberNotifications() {
   const notifications = JSON.parse(
     localStorage.getItem('imaniNotifications') || '[]'
   );
 
-  const container = document.getElementById('memberNotifications');
+  const contributionBox = document.getElementById('memberNotifications');
+  const loanBox = document.getElementById('loanNotifications');
 
-  container.innerHTML = '';
+  contributionBox.innerHTML = '';
+  loanBox.innerHTML = '';
 
-  if (notifications.length === 0) {
-    container.textContent = 'No new contribution notifications.';
-    return;
+  const contributions = notifications.filter(item =>
+    item.title.toLowerCase().includes('contribution')
+  );
+
+  const loans = notifications.filter(item =>
+    item.title.toLowerCase().includes('loan')
+  );
+
+  function displayItems(items, container, emptyMessage) {
+    if (items.length === 0) {
+      container.textContent = emptyMessage;
+      return;
+    }
+
+    items.slice().reverse().forEach(item => {
+      const entry = document.createElement('div');
+      entry.className = 'item';
+
+      const title = document.createElement('strong');
+      title.textContent = item.title;
+
+      const message = document.createElement('p');
+      message.textContent = item.message;
+
+      const date = document.createElement('small');
+      date.textContent = item.date;
+
+      entry.appendChild(title);
+      entry.appendChild(message);
+      entry.appendChild(date);
+
+      container.appendChild(entry);
+    });
   }
+
+  displayItems(
+    contributions,
+    contributionBox,
+    'No contribution notifications yet.'
+  );
+
+  displayItems(
+    loans,
+    loanBox,
+    'No loan notifications yet.'
+  );
+}
 
   notifications.slice().reverse().forEach(item => {
     const entry = document.createElement('div');
