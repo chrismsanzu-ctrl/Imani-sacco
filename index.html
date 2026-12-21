@@ -440,7 +440,7 @@ style="width:150px;height:140px;object-fit:contain;">
   <div class="notice">
    Demonstration only. This form does not submit a real loan application.
   </div>
-  <form onsubmit="demoSubmit(event,'Loan application recorded for demonstration.')">
+  <form onsubmit="submitLoanApplication(event)">
   <label>Member Full Name</label>
 <input type="text" placeholder="Enter full name" required>
 
@@ -711,6 +711,29 @@ if(id === 'statement') {
 
  window.scrollTo(0,0);
 }
+ function submitLoanApplication(event) {
+  event.preventDefault();
+
+  let notifications = JSON.parse(
+    localStorage.getItem('imaniNotifications') || '[]'
+  );
+
+  notifications.push({
+    title: 'Loan application received',
+    message: 'Your loan application has been submitted for demonstration and is awaiting review.',
+    date: new Date().toLocaleDateString('en-KE')
+  });
+
+  localStorage.setItem(
+    'imaniNotifications',
+    JSON.stringify(notifications)
+  );
+
+  alert('Loan application recorded for demonstration. No real SACCO transaction has taken place.');
+
+  event.target.reset();
+  openPage('home');
+ }
 function demoSubmit(event,message) {  
  event.preventDefault();  
  alert(message+' No real SACCO transaction has taken place.');  
