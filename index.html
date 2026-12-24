@@ -771,7 +771,6 @@ function updateMemberProfile(event) {
   return false;
  }
 
-
 function loadMemberNotifications() {
   const notifications = JSON.parse(
     localStorage.getItem('imaniNotifications') || '[]'
@@ -831,26 +830,7 @@ function loadMemberNotifications() {
   );
 }
 
-  notifications.slice().reverse().forEach(item => {
-    const entry = document.createElement('div');
-    entry.className = 'item';
-
-    const title = document.createElement('strong');
-    title.textContent = item.title;
-
-    const message = document.createElement('p');
-    message.textContent = item.message;
-
-    const date = document.createElement('small');
-    date.textContent = item.date;
-
-    entry.appendChild(title);
-    entry.appendChild(message);
-    entry.appendChild(date);
-
-    container.appendChild(entry);
-  });
-   }
+ 
 function loadContributionHistory() {
   const records = JSON.parse(
     localStorage.getItem('imaniContributions') || '[]'
