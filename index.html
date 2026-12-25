@@ -669,12 +669,12 @@ style="width:150px;height:140px;object-fit:contain;">
  <button onclick="openPage('reports',this)">
   <span>▥</span>Reports
  </button>
- <button onclick="openPage('notifications',this)">
+
+<button onclick="openPage('notifications',this)">
   <span>♧</span>Notifications
- </button>
- <button onclick="openPage('settings',this)">
-  <span>⚙</span>Settings
- </button>
+  <span id="notificationCount" style="background:#d32f2f;color:white;border-radius:50%;padding:2px 7px;font-size:12px;margin-left:5px;">0</span>
+</button>
+
 </nav>
 
 <footer>
@@ -683,7 +683,14 @@ style="width:150px;height:140px;object-fit:contain;">
 </footer>
 
 <script>
+function updateNotificationCount() {
+  const notifications = JSON.parse(
+    localStorage.getItem('imaniNotifications') || '[]'
+  );
 
+  document.getElementById('notificationCount').textContent =
+    notifications.length;
+}
 function openPage(id,button) {
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.remove('active');
@@ -711,6 +718,8 @@ if(id === 'statement') {
  if(id === 'notifications') {
   loadMemberNotifications();
  }
+ updateNotificationCount();
+ 
  window.scrollTo(0,0);
 }
  function submitLoanApplication(event) {
@@ -730,6 +739,7 @@ if(id === 'statement') {
     'imaniNotifications',
     JSON.stringify(notifications)
   );
+  updateNotificationCount();
 
   alert('Loan application recorded for demonstration. No real SACCO transaction has taken place.');
 
@@ -958,7 +968,7 @@ localStorage.setItem(
   event.target.reset();
   openPage('home');
 }
-
+updateNotificationCount();
 </script>
 </body>
 </html>
