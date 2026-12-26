@@ -633,10 +633,18 @@ style="width:150px;height:140px;object-fit:contain;">
   🖨️ Print / Save PDF
  </button>
 
- <div class="card">
+<div class="card" style="text-align:center;">
+
+  <img src="file_000000006c2c820e8c1b62faf9a154a6.png"
+  alt="IMANI SACCO Logo"
+  style="width:110px;height:100px;object-fit:contain;">
+
   <h3>IMANI SACCO</h3>
+  <p><strong>SAVE TOGETHER. GROW TOGETHER.</strong></p>
   <p><strong>Member Name:</strong> IMANI Member</p>
   <p><strong>Member Number:</strong> IMN00123</p>
+ <p><strong>Statement Date:</strong>
+<span id="statementDate"></span></p>
 
   <hr>
 
@@ -847,6 +855,8 @@ function updateMemberProfile(event) {
  }
 
 function loadMemberNotifications() {
+ document.getElementById('statementDate').textContent =
+  new Date().toLocaleDateString('en-KE');
   const notifications = JSON.parse(
     localStorage.getItem('imaniNotifications') || '[]'
   );
