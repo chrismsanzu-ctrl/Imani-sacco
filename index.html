@@ -855,8 +855,6 @@ function updateMemberProfile(event) {
  }
 
 function loadMemberNotifications() {
- document.getElementById('statementDate').textContent =
-  new Date().toLocaleDateString('en-KE');
   const notifications = JSON.parse(
     localStorage.getItem('imaniNotifications') || '[]'
   );
@@ -963,6 +961,8 @@ function loadContributionHistory() {
 }
 
 function loadMemberStatement() {
+ document.getElementById('statementDate').textContent =
+  new Date().toLocaleDateString('en-KE');
   const records = JSON.parse(
     localStorage.getItem('imaniContributions') || '[]'
   );
