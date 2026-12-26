@@ -357,17 +357,38 @@ style="width:150px;height:140px;object-fit:contain;">
 
 </section>
 
+
 <!-- REPORTS -->
 <section id="reports" class="page">
  <h2 class="page-title">Reports & Statements</h2>
+
  <div class="card">
   <h3>My Financial Summary</h3>
-  <div class="item">Savings: KSh 25,000 (sample)</div>
-  <div class="item">Loans: KSh 10,000 (sample)</div>
-  <div class="item">Shares: KSh 5,000 (sample)</div>
-  <p class="muted">Real account information will be connected to the secure SACCO database.</p>
+
+  <div class="item">
+   Savings: <strong>KSh 25,000</strong> (sample)
+  </div>
+
+  <div class="item">
+   Loans: <strong>KSh 10,000</strong> (sample)
+  </div>
+
+  <div class="item">
+   Shares: <strong>KSh 5,000</strong> (sample)
+  </div>
+
+  <div class="item">
+   Total Contributions:
+   <strong id="reportsContributionTotal">KSh 0</strong>
+  </div>
+
+  <p class="muted">
+   Demonstration figures only. Official account information
+   will be connected to the secure SACCO database.
+  </p>
  </div>
 </section>
+
 
 
 <!-- NOTIFICATIONS -->
@@ -708,9 +729,9 @@ function openPage(id,button) {
   document.querySelector('.bottom button').classList.add('active');
  }
 
- if(id === 'contribution-history' || id === 'home') {
+ if(id === 'contribution-history' || id === 'home' || id === 'reports') {
   loadContributionHistory();
-}
+ }
 
 if(id === 'statement') {
   loadMemberStatement();
@@ -849,6 +870,7 @@ function loadContributionHistory() {
   const container = document.getElementById('contributionRecords');
   const totalDisplay = document.getElementById('totalContributions');
   const dashboardTotal = document.getElementById('dashboardContributions');
+ const reportsTotal = document.getElementById('reportsContributionTotal');
   const recent = document.getElementById('dashboardRecentTransactions');
 
   container.innerHTML = '';
@@ -869,6 +891,7 @@ function loadContributionHistory() {
 
   totalDisplay.textContent = 'KSh ' + total.toLocaleString('en-KE');
   dashboardTotal.textContent = 'KSh ' + total.toLocaleString('en-KE');
+ reportsTotal.textContent = 'KSh ' + total.toLocaleString('en-KE');
 
   if (records.length === 0) {
     container.textContent = 'No contributions recorded yet.';
