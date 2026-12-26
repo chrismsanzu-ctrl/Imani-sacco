@@ -255,6 +255,42 @@ footer {
 .page.active {
  display: block;
 }
+ .print-btn {
+  background: #08743d;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 15px;
+ }
+ @media print {
+  .bottom,
+  .print-btn,
+  .topbar {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .page {
+    display: none !important;
+  }
+
+  #statement {
+    display: block !important;
+  }
+
+  #statement .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc;
+  }
+ }
+ 
 </style> 
 </head>
 
@@ -279,7 +315,12 @@ style="width:150px;height:140px;object-fit:contain;">
   <div class="avatar">IM</div>
   <div>
    <h2>Welcome, IMANI Member</h2>
-   <p>Member No: IMN00123</p>
+   <p>Member No: IMN.page.active {
+ display: block;
+}
+
+</style>
+  </head>00123</p>
    <p style="color:#f5d775;margin-top:6px">
     Your financial home
    </p>
@@ -588,6 +629,9 @@ style="width:150px;height:140px;object-fit:contain;">
 <!-- STATEMENT -->
 <section id="statement" class="page">
  <h2 class="page-title">Account Statement</h2>
+ <button onclick="window.print()" class="print-btn">
+  🖨️ Print / Save PDF
+ </button>
 
  <div class="card">
   <h3>IMANI SACCO</h3>
