@@ -644,6 +644,8 @@ style="width:150px;height:140px;object-fit:contain;">
   <p><strong>Member Name:</strong> IMANI Member</p>
   <p><strong>Member Number:</strong> IMN00123</p>
  <p><strong>Statement Date:</strong>
+  <p><strong>Statement Reference:</strong>
+<span id="statementReference"></span></p>
 <span id="statementDate"></span></p>
 
   <hr>
@@ -670,7 +672,6 @@ style="width:150px;height:140px;object-fit:contain;">
 <p>Outstanding Loan Balance:</p>
 <h2 id="statementLoanBalance">KSh 10,000</h2>
  <p class="muted">Sample figure – demonstration only.</p>
-<p class="muted">Sample figure – demonstration only.</p>
 
   <h3>Transaction Details</h3>
 
@@ -982,6 +983,13 @@ function loadContributionHistory() {
 function loadMemberStatement() {
  document.getElementById('statementDate').textContent =
   new Date().toLocaleDateString('en-KE');
+ const today = new Date();
+
+document.getElementById('statementReference').textContent =
+  'IMN00123-' +
+  today.getFullYear() +
+  String(today.getMonth() + 1).padStart(2, '0') +
+  String(today.getDate()).padStart(2, '0');
   const records = JSON.parse(
     localStorage.getItem('imaniContributions') || '[]'
   );
