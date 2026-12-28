@@ -916,6 +916,67 @@ function updateMemberProfile(event) {
   return false;
  }
 
+
+function loadContributionHistory() {
+  const records = JSON.parse(
+    localStorage.getItem('imaniContributions') || '[]'
+  );
+
+  const container = document.getElementById('contributionRecords');
+  const totalDisplay = document.getElementById('totalContributions');
+  const dashboardTotal = document.getElementById('dashboardContributions');
+  const reportsTotal = document.getElementById('reportsContributionTotal');
+  const recent = document.getElementById('dashboardRecentTransactions');
+
+  let total = 0;
+
+  records.forEach(item => {
+    total += Number(item.amount) || 0;
+  });
+
+  const formattedTotal = 'KSh ' + total.toLocaleString('en-KE');
+
+  if (totalDisplay) totalDisplay.textContent = formattedTotal;
+  if (dashboardTotal) dashboardTotal.textContent = formattedTotal;
+  if (reportsTotal) reportsTotal.textContent = formattedTotal;
+
+  if (container) {
+    container.innerHTML = '';
+
+    if (records.length === 0) {
+      container.textContent = 'No contributions recorded yet.';
+    } else {
+      records.slice().reverse().forEach(item => {
+        const entry = document.createElement('p');
+        entry.textContent =
+          item.date + ' | KSh ' +
+          Number(item.amount).toLocaleString('en-KE') +
+          ' | ' + item.method + ' | Ref: ' + item.reference;
+
+        container.appendChild(entry);
+      });
+    }
+  }
+
+  if (recent) {
+    recent.innerHTML = '';
+
+    if (records.length === 0) {
+      recent.textContent = 'No recent transactions yet.';
+    } else {
+      records.slice(-5).reverse().forEach(item => {
+        const entry = document.createElement('p');
+        entry.textContent =
+          item.date + ' — KSh ' +
+          Number(item.amount).toLocaleString('en-KE') +
+          ' (' + item.method + ')';
+
+        recent.appendChild(entry);
+      });
+    }
+  }
+}
+
 function loadMemberNotifications() {
   const notifications = JSON.parse(
     localStorage.getItem('imaniNotifications') || '[]'
@@ -923,6 +984,8 @@ function loadMemberNotifications() {
 
   const contributionBox = document.getElementById('memberNotifications');
   const loanBox = document.getElementById('loanNotifications');
+
+  if (!contributionBox || !loanBox) return;
 
   contributionBox.innerHTML = '';
   loanBox.innerHTML = '';
@@ -975,14 +1038,6 @@ function loadMemberNotifications() {
   );
 }
 
-  records.slice(-5).reverse().forEach(item => {
-    const entry = document.createElement('p');
-    entry.textContent =
-      item.date + ' — KSh ' + item.amount + ' (' + item.method + ')';
-
-    recent.appendChild(entry);
-  });
-}
 
 function loadMemberStatement() {
  document.getElementById('statementDate').textContent =
@@ -1076,6 +1131,7 @@ localStorage.setItem(
   event.target.reset();
   openPage('home');
 }
+loadContributionHistory();
 updateNotificationCount();
 </script>
 </body>
