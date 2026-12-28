@@ -1154,10 +1154,13 @@ function recordSavingWithdrawal(event) {
   );
 
   transactions.push({
-    type: 'withdrawal',
-    amount: amount,
-    date: new Date().toLocaleDateString('en-GB')
-  });
+  type: 'withdrawal',
+  amount: amount,
+  date: new Date().toLocaleDateString('en-GB'),
+  reference: document.getElementById(
+    'savingWithdrawalReference'
+  ).value
+});
 
   localStorage.setItem('imaniSavings', JSON.stringify(transactions));
 
