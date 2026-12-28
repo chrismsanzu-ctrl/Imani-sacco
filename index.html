@@ -362,7 +362,7 @@ style="width:150px;height:140px;object-fit:contain;">
 
 
 <div class="savings">
-  <div class="wallet">👛</div>
+  <div class="wallet">💰</div>
   <div>
    <small>My Savings</small>
    <h2 id="dashboardSavings">KSh 0</h2>
@@ -1073,10 +1073,10 @@ function loadSavings() {
       transactions.slice().reverse().forEach(item => {
         const entry = document.createElement('p');
         entry.textContent =
-          item.date + ' — ' +
-          item.type + ' — KSh ' +
-          Number(item.amount).toLocaleString('en-KE');
-
+  item.date + ' — ' +
+  item.type + ' — KSh ' +
+  Number(item.amount).toLocaleString('en-KE') +
+  (item.reference ? ' — Ref: ' + item.reference : '');
         history.appendChild(entry);
       });
     }
