@@ -975,44 +975,6 @@ function loadMemberNotifications() {
   );
 }
 
- 
-function loadContributionHistory() {
-  const records = JSON.parse(
-    localStorage.getItem('imaniContributions') || '[]'
-  );
-
-  const container = document.getElementById('contributionRecords');
-  const totalDisplay = document.getElementById('totalContributions');
-  const dashboardTotal = document.getElementById('dashboardContributions');
- const reportsTotal = document.getElementById('reportsContributionTotal');
-  const recent = document.getElementById('dashboardRecentTransactions');
-
-  container.innerHTML = '';
-  recent.innerHTML = '';
-
-  let total = 0;
-
-  records.forEach(item => {
-    total += Number(item.amount) || 0;
-
-    const entry = document.createElement('p');
-    entry.textContent =
-      item.date + ' | KSh ' + item.amount +
-      ' | ' + item.method + ' | Ref: ' + item.reference;
-
-    container.appendChild(entry);
-  });
-
-  totalDisplay.textContent = 'KSh ' + total.toLocaleString('en-KE');
-  dashboardTotal.textContent = 'KSh ' + total.toLocaleString('en-KE');
- reportsTotal.textContent = 'KSh ' + total.toLocaleString('en-KE');
-
-  if (records.length === 0) {
-    container.textContent = 'No contributions recorded yet.';
-    recent.textContent = 'No recent transactions yet.';
-    return;
-  }
-
   records.slice(-5).reverse().forEach(item => {
     const entry = document.createElement('p');
     entry.textContent =
