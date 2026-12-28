@@ -903,6 +903,7 @@ function openPage(id,button) {
 
 if(id === 'statement') {
   loadMemberStatement();
+ if (id === 'savings') loadSavings();
 }
  if(id === 'notifications') {
   loadMemberNotifications();
@@ -1030,6 +1031,123 @@ function loadContributionHistory() {
     }
   }
 }
+ function getSavingsBalance() {
+  const transactions = JSON.parse(
+    localStorage.getItem('imaniSavings') || '[]'
+  );
+
+  return transactions.reduce((total, item) => {
+    if (item.type === 'deposit') {
+      return total + Number(item.amount);
+    }
+    if (item.type === 'withdrawal') {
+      return total - Number(item.amount);
+    }
+    return total;
+  }, 0);
+}
+
+function loadSavings() {
+  const transactions = JSON.parse(
+    localStorage.getItem('imaniSavings') || '[]'
+  );
+
+  const balance = getSavingsBalance();
+
+  const amount = 'KSh ' + balance.toLocaleString('en-KE');
+
+  ['dashboardSavings', 'reportsSavings', 'savingsBalance']
+    .forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = amount;
+    });
+
+  const history = document.getElementById('savingsHistory');
+
+  if (history) {
+    history.innerHTML = '';
+
+    if (transactions.length === 0) {
+      history.textContent = 'No savings transactions yet.';
+    } else {
+      transactions.slice().reverse().forEach(item => {
+        const entry = document.createElement('p');
+        entry.textContent =
+          item.date + ' — ' +
+          item.type + ' — KSh ' +
+          Number(item.amount).toLocaleString('en-KE');
+
+        history.appendChild(entry);
+      });
+    }
+  }
+}
+
+function recordSavingDeposit(event) {
+  event.preventDefault();
+
+  const amount = Number(
+    document.getElementById('savingDepositAmount').value
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert('Enter a valid deposit amount.');
+    return;
+  }
+
+  const transactions = JSON.parse(
+    localStorage.getItem('imaniSavings') || '[]'
+  );
+
+  transactions.push({
+    type: 'deposit',
+    amount: amount,
+    date: new Date().toLocaleDateString('en-GB'),
+    reference: document.getElementById('savingDepositReference').value
+  });
+
+  localStorage.setItem('imaniSavings', JSON.stringify(transactions));
+
+  event.target.reset();
+  loadSavings();
+  alert('Savings deposit recorded for demonstration.');
+}
+
+function recordSavingWithdrawal(event) {
+  event.preventDefault();
+
+  const amount = Number(
+    document.getElementById('savingWithdrawalAmount').value
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert('Enter a valid withdrawal amount.');
+    return;
+  }
+
+  const balance = getSavingsBalance();
+
+  if (amount > balance) {
+    alert('Insufficient savings balance.');
+    return;
+  }
+
+  const transactions = JSON.parse(
+    localStorage.getItem('imaniSavings') || '[]'
+  );
+
+  transactions.push({
+    type: 'withdrawal',
+    amount: amount,
+    date: new Date().toLocaleDateString('en-GB')
+  });
+
+  localStorage.setItem('imaniSavings', JSON.stringify(transactions));
+
+  event.target.reset();
+  loadSavings();
+  alert('Savings withdrawal recorded for demonstration.');
+     }
 
 function loadMemberNotifications() {
   const notifications = JSON.parse(
@@ -1187,6 +1305,7 @@ localStorage.setItem(
 }
 loadContributionHistory();
 updateNotificationCount();
+ loadSavings();
 </script>
 </body>
 </html>
