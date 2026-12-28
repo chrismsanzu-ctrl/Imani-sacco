@@ -308,6 +308,43 @@ style="width:150px;height:140px;object-fit:contain;">
   <button onclick="alert('Menu coming soon')">☰</button>
  </div>
 </header>
+ 
+<!-- MEMBER LOGIN -->
+<section id="login" class="page">
+ <div class="card" style="text-align:center;">
+
+  <img src="file_000000006c2c820e8c1b62faf9a154a6.png"
+   alt="IMANI SACCO Logo"
+   style="width:150px;height:120px;object-fit:contain;">
+
+  <h2>Member Login</h2>
+  <p>Welcome to IMANI SACCO</p>
+
+  <form onsubmit="demoLogin(event)">
+
+   <label>Member Number</label>
+   <input type="text"
+    id="loginMemberNumber"
+    placeholder="Enter member number"
+    required>
+
+   <label>Password</label>
+   <input type="password"
+    id="loginPassword"
+    placeholder="Enter password"
+    required>
+
+   <button type="submit" class="print-btn">
+    Login
+   </button>
+
+  </form>
+
+  <p class="muted">Forgot password? Contact SACCO administration.</p>
+
+ </div>
+</section>
+
  <!-- HOME DASHBOARD -->
 <section id="home" class="page active">
 
@@ -784,6 +821,13 @@ function updateNotificationCount() {
   document.getElementById('notificationCount').textContent =
     notifications.length;
 }
+ function demoLogin(event) {
+  event.preventDefault();
+
+  alert('IMANI SACCO member login is a demonstration. Secure authentication will be connected later.');
+
+  event.target.reset();
+ }
 function openPage(id,button) {
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.remove('active');
