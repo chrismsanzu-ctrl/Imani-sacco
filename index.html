@@ -442,7 +442,7 @@ style="width:150px;height:140px;object-fit:contain;">
   <h3>My Financial Summary</h3>
 
   <div class="item">
-   Savings: <strong>KSh 25,000</strong> (sample)
+   Savings: <strong id="reportsSavings">KSh 0</strong>
   </div>
 
   <div class="item">
@@ -464,6 +464,55 @@ style="width:150px;height:140px;object-fit:contain;">
   </p>
  </div>
 </section>
+ 
+<!-- MY SAVINGS PAGE -->
+<section id="savings" class="page">
+
+ <h2 class="page-title">My Savings</h2>
+
+ <div class="card">
+  <h3>Available Savings Balance</h3>
+  <h2 id="savingsBalance">KSh 0</h2>
+  <p class="muted">Your separate savings account</p>
+ </div>
+
+ <div class="card">
+  <h3>Deposit Savings</h3>
+
+  <form onsubmit="recordSavingDeposit(event)">
+   <label>Amount (KSh)</label>
+   <input id="savingDepositAmount"
+    type="number" min="1" required>
+
+   <label>Payment Reference</label>
+   <input id="savingDepositReference"
+    type="text" required>
+
+   <button type="submit">Record Deposit</button>
+  </form>
+ </div>
+
+ <div class="card">
+  <h3>Withdraw Savings</h3>
+
+  <form onsubmit="recordSavingWithdrawal(event)">
+   <label>Amount (KSh)</label>
+   <input id="savingWithdrawalAmount"
+    type="number" min="1" required>
+
+   <button type="submit">Record Withdrawal</button>
+  </form>
+ </div>
+
+ <div class="card">
+  <h3>Savings History</h3>
+  <div id="savingsHistory">
+   No savings transactions yet.
+  </div>
+ </div>
+
+</section>
+
 
 
 
